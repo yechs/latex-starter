@@ -1,0 +1,66 @@
+\documentclass[10pt]{article}
+
+% Page layout
+\usepackage[letterpaper,margin=1in]{geometry}
+
+% Author-editable metadata (also used for PDF metadata in hyperref)
+\newcommand{\papertitle}{Hello World}
+\newcommand{\paperauthor}{Ye Shu}
+\newcommand{\paperdate}{\today}
+\newcommand{\bibfile}{references}
+
+% Reusable package and formatting setup
+\input{common.tex}
+
+% typography
+\usepackage{microtype}
+
+% math packages
+\usepackage{amsmath,amssymb,amsthm}
+
+% biblatex for bibliography
+\usepackage[
+    backend=biber,
+    style=numeric-comp,
+    sorting=nyt,
+    maxbibnames=9,
+    maxcitenames=2,
+    doi,
+    url,
+]{biblatex}
+\addbibresource{\bibfile.bib}
+
+\usepackage{hyperref}
+\myhyperrefsetup{\papertitle}{\paperauthor}
+
+
+\title{\papertitle}
+\author{\paperauthor}
+\date{\paperdate}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Hello, world from \LaTeX \autocite{knuth1984}!
+
+\section{Math Example}
+
+Inline math: \( e^{i\pi} + 1 = 0 \)
+
+Displayed math:
+\[
+\int_0^1 x^2\,dx = \frac{1}{3}
+\]
+
+% \clearpage
+
+\appendix
+\renewcommand\thesection{Appendix \Alph{section}}
+
+\nocite{*}
+\printbibliography[heading=bibintoc]
+
+\end{document}

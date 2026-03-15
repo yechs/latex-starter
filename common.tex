@@ -1,0 +1,44 @@
+% Reusable preamble for my LaTex setup. This is meant to be \input{}ed by individual papers.
+
+% Fonts (LuaLaTeX/XeLaTeX)
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+% Language and typography
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% Graphics and color
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Lists and spacing
+\usepackage{enumitem}
+\usepackage{setspace}
+
+% URL line breaks in bibliography
+\usepackage{xurl}
+
+% Shared hyperlink styling. Load or inherit hyperref before calling this.
+\NewDocumentCommand{\myhyperrefsetup}{m m O{} O{}}{%
+  \hypersetup{
+      colorlinks=true,
+      pdftitle={#1},
+      pdfauthor={#2},
+      pdfsubject={#3},
+      pdfkeywords={#4}
+  }
+  % Make hyperlink colors colorblind-friendly. Requires xcolor.
+  % https://tex.stackexchange.com/a/525297
+  \def\hypersetuocolor##1##2##3{%
+    \definecolor{Hy##1color}{##2}{##3}%
+    \hypersetup{##1color=Hy##1color}}
+  \hypersetuocolor{link}{HTML}{800006}
+  \hypersetuocolor{cite}{HTML}{2E7E2A}
+  \hypersetuocolor{file}{HTML}{131877}
+  \hypersetuocolor{url} {HTML}{8A0087}
+  \hypersetuocolor{menu}{HTML}{727500}
+  \hypersetuocolor{run} {HTML}{137776}
+}

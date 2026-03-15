@@ -1,0 +1,58 @@
+\documentclass[acmsmall,screen,nonacm,10pt]{acmart}
+
+% For non-ACM submission/version info
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+% Author-editable metadata (also used for PDF metadata in hyperref)
+\newcommand{\papertitle}{Hello World}
+\newcommand{\paperauthor}{Ye Shu}
+\newcommand{\paperdate}{\today}
+\newcommand{\paperbibfile}{references}
+
+% Shared package and styling setup
+\input{common.tex}
+
+% ACM-specific packages (no amssymb)
+\usepackage{amsmath,amsthm}
+
+\title{\papertitle}
+\titlenote{This is a sample title note.}
+
+\author{\paperauthor}
+\email{test@example.com}
+\authornote{This is a sample author note.}
+\orcid{0009-0004-9314-0797}
+\affiliation{
+    \institution{UC San Diego}
+    \city{La Jolla}
+    \state{California}
+    \country{USA}
+}
+% hide author contact info
+% \authorsaddresses{}
+
+\date{\paperdate}
+
+\begin{abstract}
+This is a sample abstract. Hello, world from \LaTeX \cite{knuth1984}!
+\end{abstract}
+
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Hello, world from \LaTeX \cite{knuth1984}!
+
+% \clearpage
+
+\appendix
+\renewcommand\thesection{Appendix \Alph{section}}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{\paperbibfile}
+
+\end{document}
